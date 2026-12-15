@@ -1,0 +1,39 @@
+! MOM_input for the kappa_shear_driver, set up like the ACCESS-OM3 100 km configuration
+! (ACCESS-OM3 2026.05.004, dev-MC_100km_jra_ryf).  Every value below is the one in that configuration's
+! MOM_input; only the parameters that the driver reads, directly or through the modules that it calls
+! (the grid, vertical grid, equation of state, full convection and kappa shear), are kept.
+! The state is that of the end of the 1-year run /scratch/tm70/ey7514/access-om3/archive/intel-104-1yr
+! (restart000), which is linked as INPUT/MOM.res.nc.
+
+! === Grid and vertical grid ===
+TRIPOLAR_N = True               !   [Boolean] default = False
+NIGLOBAL = 360                  !
+NJGLOBAL = 324                  !
+GRID_CONFIG = "mosaic"          !
+GRID_FILE = "./INPUT/ocean_hgrid.nc" !
+RAD_EARTH = 6.371229E+06        !   [m] default = 6.378E+06
+TOPO_CONFIG = "file"            !
+TOPO_FILE = "./INPUT/topog.nc"  ! default = "topog.nc"
+MAXIMUM_DEPTH = 6000.0          !   [m]
+NK = 75                         !   [nondim]
+
+! === Thermodynamics ===
+USE_CONTEMP_ABSSAL = True       !   [Boolean] default = False
+EQN_OF_STATE = "ROQUET_RHO"     ! default = "WRIGHT_FULL"
+
+! === Time steps ===
+DT = 3600.0                     !   [s]
+DT_THERM = 7200.0               !   [s] default = 3600.0
+                                ! The time step that kappa shear is called with.
+
+! === Vertical mixing (MOM_set_diffusivity and MOM_kappa_shear) ===
+KD = 1.5E-05                    !   [m2 s-1] default = 0.0
+USE_JACKSON_PARAM = True        !   [Boolean] default = False
+VERTEX_SHEAR = True             !   [Boolean] default = False
+MAX_RINO_IT = 25                !   [nondim] default = 50
+USE_RESTRICTIVE_TOLERANCE_CHECK = True !   [Boolean] default = False
+
+! === The driver ===
+KS_DRIVER_RESTART_FILE = "INPUT/MOM.res.nc"
+KS_DRIVER_NUM_WARMUP = 1        !   The calls before the timed ones.
+KS_DRIVER_NUM_CALLS = 20        !   The timed calls.
